@@ -1,0 +1,18 @@
+# Godot 4+
+.godot/
+
+# Godot 3
+.import/
+export.cfg
+export_presets.cfg
+
+# エクスポート成果物
+*.exe
+*.pck
+build/
+
+# 一時ファイル
+.mono/
+data_*/
+mono_crash.*.json
+*.translation
