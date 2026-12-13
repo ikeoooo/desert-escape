@@ -2,6 +2,9 @@
 
 Godotで作る砂漠脱出ゲーム。
 
+- [タスクシート](https://docs.google.com/spreadsheets/d/1brUoV2Oba0oVWX2TsGQdwNYz-aorCztmg6d_i4Ki2uU/edit): 担当と進み具合
+- [要件定義書](requirements.md): 作る内容
+
 ## 開発メンバー向け手順
 
 ### 最初の1回だけ
