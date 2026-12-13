@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain.gd" id="1_terrain"]
+[ext_resource type="Shader" path="res://scenes/world/sand.gdshader" id="2_sand"]
+
+[sub_resource type="FastNoiseLite" id="noise_large"]
+frequency = 0.0022
+fractal_octaves = 3
+
+[sub_resource type="FastNoiseLite" id="noise_dunes"]
+noise_type = 1
+frequency = 0.0065
+fractal_type = 2
+fractal_octaves = 2
+domain_warp_enabled = true
+domain_warp_amplitude = 40.0
+domain_warp_frequency = 0.004
+
+[sub_resource type="FastNoiseLite" id="noise_ripple"]
+frequency = 0.08
+
+[sub_resource type="NoiseTexture2D" id="ripple_tex"]
+width = 256
+height = 256
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+noise = SubResource("noise_ripple")
+
+[sub_resource type="NoiseTexture2D" id="tint_tex"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("noise_large")
+
+[sub_resource type="ShaderMaterial" id="sand_mat"]
+shader = ExtResource("2_sand")
+shader_parameter/sand_light = Color(0.94, 0.6, 0.32, 1)
+shader_parameter/sand_dark = Color(0.8, 0.43, 0.2, 1)
+shader_parameter/crest_color = Color(0.99, 0.8, 0.56, 1)
+shader_parameter/ripple_normal = SubResource("ripple_tex")
+shader_parameter/ripple_scale = Vector2(0.22, 0.9)
+shader_parameter/ripple_strength = 0.35
+shader_parameter/tint_noise = SubResource("tint_tex")
+shader_parameter/tint_scale = 0.004
+
+[node name="World" type="Node3D"]
+
+[node name="Terrain" type="Node3D" parent="."]
+script = ExtResource("1_terrain")
+large_height = 18.0
+dune_height = 13.0
+noise_large = SubResource("noise_large")
+noise_dunes = SubResource("noise_dunes")
+material = SubResource("sand_mat")

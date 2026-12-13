@@ -1,0 +1,5 @@
+tag=desert-main
+date=2026-12-13
+what=1人プレイの場面（スタートと煽りじじい・オアシス・昼の砂丘・雨・日傘・夕方・夜）と、2台接続のホスト・参加者の画面
+gate=採点 33 PASS（test/run_grade.sh）、実行時エラー 0。observe の型チェックは自動読み込み(Config/Net)の誤検出で FAIL 表示
+reviewed=yes（sheet.png・multi_*.png を目で確認。goal.png は Codex で作った目標）

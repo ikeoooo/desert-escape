@@ -1,0 +1,104 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/world/desert.tscn" id="2_desert"]
+[ext_resource type="PackedScene" path="res://scenes/world/sky.tscn" id="3_sky"]
+[ext_resource type="PackedScene" path="res://scenes/npc/old_man.tscn" id="4_oldman"]
+[ext_resource type="Script" path="res://scripts/world_gen.gd" id="5_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/world/oasis.tscn" id="6_oasis"]
+[ext_resource type="PackedScene" path="res://scenes/items/cactus.tscn" id="7_cactus"]
+[ext_resource type="PackedScene" path="res://scenes/items/bottle.tscn" id="8_bottle"]
+[ext_resource type="PackedScene" path="res://scenes/items/shoes.tscn" id="9_shoes"]
+[ext_resource type="PackedScene" path="res://scenes/items/parasol.tscn" id="10_parasol"]
+[ext_resource type="PackedScene" path="res://scenes/world/base_entrance.tscn" id="11_base"]
+[ext_resource type="PackedScene" path="res://scenes/world/rain.tscn" id="12_rain"]
+[ext_resource type="Script" path="res://scripts/goal.gd" id="13_goal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="14_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/result.tscn" id="15_result"]
+[ext_resource type="AudioStream" path="res://assets/audio/music_calm.ogg" id="16_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/wind_loop.ogg" id="17_wind"]
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="World" parent="." instance=ExtResource("2_desert")]
+
+[node name="Sky" parent="." instance=ExtResource("3_sky")]
+
+[node name="StartPoint" type="Marker3D" parent="."]
+
+[node name="OldMan" parent="." instance=ExtResource("4_oldman")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -3)
+
+[node name="Spawners" type="Node3D" parent="."]
+
+[node name="Oases" type="Node3D" parent="Spawners"]
+script = ExtResource("5_spawner")
+item_scene = ExtResource("6_oasis")
+count = 14
+min_distance = 150.0
+max_distance = 1850.0
+min_spacing = 280.0
+flatten_radius = 11.0
+
+[node name="Cacti" type="Node3D" parent="Spawners"]
+script = ExtResource("5_spawner")
+item_scene = ExtResource("7_cactus")
+count = 220
+min_distance = 15.0
+max_distance = 1950.0
+min_spacing = 30.0
+
+[node name="Bottles" type="Node3D" parent="Spawners"]
+script = ExtResource("5_spawner")
+item_scene = ExtResource("8_bottle")
+count = 6
+min_distance = 20.0
+max_distance = 900.0
+min_spacing = 150.0
+
+[node name="Shoes" type="Node3D" parent="Spawners"]
+script = ExtResource("5_spawner")
+item_scene = ExtResource("9_shoes")
+count = 5
+min_distance = 40.0
+max_distance = 1500.0
+min_spacing = 200.0
+
+[node name="Parasols" type="Node3D" parent="Spawners"]
+script = ExtResource("5_spawner")
+item_scene = ExtResource("10_parasol")
+count = 6
+min_distance = 30.0
+max_distance = 1200.0
+min_spacing = 150.0
+
+[node name="BaseEntrance" type="Node3D" parent="Spawners"]
+script = ExtResource("5_spawner")
+item_scene = ExtResource("11_base")
+count = 1
+min_distance = 700.0
+max_distance = 1500.0
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://scenes/player/player.tscn")
+spawn_path = NodePath("../Players")
+
+[node name="Rain" parent="." instance=ExtResource("12_rain")]
+
+[node name="Goal" type="Node" parent="."]
+script = ExtResource("13_goal")
+
+[node name="HUD" parent="." instance=ExtResource("14_hud")]
+
+[node name="Result" parent="." instance=ExtResource("15_result")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_music")
+volume_db = -12.0
+
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_wind")
+volume_db = -10.0

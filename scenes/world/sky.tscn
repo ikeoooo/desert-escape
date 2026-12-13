@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/day_cycle.gd" id="1_day"]
+[ext_resource type="Script" path="res://scripts/sun.gd" id="2_sun"]
+
+[sub_resource type="Gradient" id="sky_top"]
+offsets = PackedFloat32Array(0, 0.21, 0.26, 0.33, 0.5, 0.68, 0.75, 0.8, 1)
+colors = PackedColorArray(0.02, 0.03, 0.08, 1, 0.04, 0.05, 0.13, 1, 0.33, 0.36, 0.62, 1, 0.4, 0.62, 0.9, 1, 0.42, 0.65, 0.92, 1, 0.42, 0.62, 0.88, 1, 0.33, 0.28, 0.55, 1, 0.06, 0.06, 0.16, 1, 0.02, 0.03, 0.08, 1)
+
+[sub_resource type="Gradient" id="sky_horizon"]
+offsets = PackedFloat32Array(0, 0.21, 0.26, 0.33, 0.5, 0.68, 0.75, 0.8, 1)
+colors = PackedColorArray(0.07, 0.08, 0.14, 1, 0.1, 0.1, 0.18, 1, 0.95, 0.62, 0.45, 1, 0.94, 0.86, 0.76, 1, 0.93, 0.82, 0.68, 1, 0.96, 0.8, 0.62, 1, 0.95, 0.52, 0.36, 1, 0.16, 0.11, 0.2, 1, 0.07, 0.08, 0.14, 1)
+
+[sub_resource type="Gradient" id="ambient"]
+offsets = PackedFloat32Array(0, 0.22, 0.3, 0.5, 0.7, 0.78, 1)
+colors = PackedColorArray(0.13, 0.15, 0.24, 1, 0.14, 0.15, 0.25, 1, 0.5, 0.45, 0.48, 1, 0.52, 0.5, 0.52, 1, 0.55, 0.46, 0.42, 1, 0.16, 0.15, 0.25, 1, 0.13, 0.15, 0.24, 1)
+
+[sub_resource type="Gradient" id="sun_color"]
+offsets = PackedFloat32Array(0, 0.25, 0.33, 0.5, 0.67, 0.75, 1)
+colors = PackedColorArray(1, 0.5, 0.3, 1, 1, 0.55, 0.32, 1, 1, 0.9, 0.78, 1, 1, 0.97, 0.9, 1, 1, 0.88, 0.72, 1, 1, 0.5, 0.25, 1, 1, 0.5, 0.3, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.42, 0.65, 0.92, 1)
+sky_horizon_color = Color(0.95, 0.89, 0.8, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.6, 0.5, 0.4, 1)
+ground_horizon_color = Color(0.95, 0.89, 0.8, 1)
+sun_angle_max = 20.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.74, 0.7, 1)
+ambient_light_energy = 0.9
+tonemap_mode = 2
+tonemap_exposure = 0.9
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.05
+fog_enabled = true
+fog_mode = 0
+fog_light_color = Color(0.95, 0.89, 0.8, 1)
+fog_density = 0.0045
+fog_sky_affect = 0.35
+adjustment_enabled = true
+adjustment_saturation = 1.18
+adjustment_contrast = 1.06
+
+[node name="Sky" type="Node"]
+script = ExtResource("1_day")
+sun = NodePath("Sun")
+moon = NodePath("Moon")
+world_environment = NodePath("WorldEnvironment")
+sky_top = SubResource("sky_top")
+sky_horizon = SubResource("sky_horizon")
+ambient = SubResource("ambient")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 50, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 150.0
+script = ExtResource("2_sun")
+sun_color = SubResource("sun_color")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+light_color = Color(0.6, 0.7, 1, 1)
+light_energy = 0.18

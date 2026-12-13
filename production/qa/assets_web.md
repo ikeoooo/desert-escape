@@ -1,0 +1,7 @@
+- 2026-12-13 footsteps: CC0 / https://opengameart.org/content/water-splash-and-sand-footsteps / https://opengameart.org/sites/default/files/sand_footsteps_0.mp3 / assets_src/sounds_web/footsteps/
+- 2026-12-13 splash: CC0 / https://opengameart.org/content/water-splash-and-sand-footsteps / https://opengameart.org/sites/default/files/splash1_0.wav / assets_src/sounds_web/splash/
+- 2026-12-13 wind: CC0 / https://opengameart.org/content/wind / https://opengameart.org/sites/default/files/wind.zip / assets_src/sounds_web/wind/
+- 2026-12-13 rain: CC0 / https://opengameart.org/content/rain-loopable / https://opengameart.org/sites/default/files/Rain%20OGG.zip / assets_src/sounds_web/rain/
+- 2026-12-13 water: CC0 / https://opengameart.org/content/40-cc0-water-splash-slime-sfx / https://opengameart.org/sites/default/files/water-splash-slime-sfx.zip / assets_src/sounds_web/water/
+- 2026-12-13 click: CC0 / https://opengameart.org/content/click / https://opengameart.org/sites/default/files/click.wav / assets_src/sounds_web/click/
+- 2026-12-13 music: CC0 / https://opengameart.org/content/calm-loop / https://opengameart.org/sites/default/files/Relaxing_0.mp3 / assets_src/sounds_web/music/

@@ -1,6 +1,12 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/game.tscn" id="2_game"]
+[ext_resource type="PackedScene" path="res://scenes/ui/lobby.tscn" id="3_lobby"]
 
-[node name="Main" type="Node3D"]
-script = ExtResource("1")
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="Game" parent="." instance=ExtResource("2_game")]
+
+[node name="Lobby" parent="." instance=ExtResource("3_lobby")]

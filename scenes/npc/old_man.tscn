@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/old_man.gd" id="1_old"]
+[ext_resource type="PackedScene" path="res://assets/items/old_man.glb" id="2_model"]
+
+[node name="OldMan" type="Node3D"]
+script = ExtResource("1_old")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, 0, 1.08, 0)
+
+[node name="Speech" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+pixel_size = 0.006
+billboard = 1
+no_depth_test = true
+text = "……"
+font_size = 40
+outline_size = 12
+width = 700.0
+autowrap_mode = 3
+
+[node name="Name" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+pixel_size = 0.004
+billboard = 1
+text = "煽りじじい"
+font_size = 32
+modulate = Color(1, 0.85, 0.5, 1)
+outline_size = 8

@@ -1,0 +1,97 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/lobby.gd" id="1_lobby"]
+[ext_resource type="Texture2D" path="res://assets/ui/title.png" id="2_bg"]
+[ext_resource type="AudioStream" path="res://assets/audio/click.ogg" id="3_click"]
+
+[sub_resource type="LabelSettings" id="title"]
+font_size = 84
+outline_size = 16
+outline_color = Color(0.25, 0.08, 0.05, 1)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.4)
+
+[sub_resource type="LabelSettings" id="text"]
+font_size = 24
+outline_size = 6
+outline_color = Color(0, 0, 0, 0.8)
+
+[node name="Lobby" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_lobby")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Title" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 70.0
+offset_right = 400.0
+offset_bottom = 180.0
+text = "砂漠脱出"
+label_settings = SubResource("title")
+horizontal_alignment = 1
+
+[node name="Form" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -70.0
+offset_right = 220.0
+offset_bottom = 250.0
+theme_override_constants/separation = 12
+
+[node name="NameEdit" type="LineEdit" parent="Form"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+theme_override_font_sizes/font_size = 24
+placeholder_text = "名前（例: いけお）"
+
+[node name="HostButton" type="Button" parent="Form"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+theme_override_font_sizes/font_size = 26
+text = "ホストになる"
+
+[node name="JoinRow" type="HBoxContainer" parent="Form"]
+
+[node name="AddressEdit" type="LineEdit" parent="Form/JoinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "127.0.0.1"
+placeholder_text = "ホストの IP アドレス"
+
+[node name="JoinButton" type="Button" parent="Form/JoinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 52)
+theme_override_font_sizes/font_size = 26
+text = "参加する"
+
+[node name="SoloButton" type="Button" parent="Form"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+theme_override_font_sizes/font_size = 26
+text = "1人で遊ぶ"
+
+[node name="StatusLabel" type="Label" parent="Form"]
+unique_name_in_owner = true
+text = "WASD 歩く / マウス 見回す / E 調べる / V 口笛"
+label_settings = SubResource("text")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_click")

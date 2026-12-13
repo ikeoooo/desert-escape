@@ -1,0 +1,58 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/result.gd" id="1_result"]
+
+[sub_resource type="LabelSettings" id="title"]
+font_size = 56
+outline_size = 12
+outline_color = Color(0.2, 0.08, 0, 1)
+
+[sub_resource type="LabelSettings" id="rows"]
+font_size = 28
+
+[node name="Result" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_result")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.05, 0.03, 0.75)
+
+[node name="Box" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -240.0
+offset_right = 460.0
+offset_bottom = 240.0
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Title" type="Label" parent="Box"]
+text = "全員、脱出成功！"
+label_settings = SubResource("title")
+horizontal_alignment = 1
+
+[node name="RowsLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+text = "名前　方法　時間　死亡"
+label_settings = SubResource("rows")
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 64)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
+text = "新しいマップで再開"
+
+[node name="WaitLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+text = "ホストが再開するのを待っています…"
+label_settings = SubResource("rows")
+horizontal_alignment = 1

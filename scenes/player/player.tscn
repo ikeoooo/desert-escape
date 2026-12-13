@@ -1,0 +1,152 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://assets/items/player.glb" id="2_model"]
+[ext_resource type="AudioStream" path="res://assets/audio/step_1.ogg" id="3_step1"]
+[ext_resource type="AudioStream" path="res://assets/audio/step_2.ogg" id="4_step2"]
+[ext_resource type="AudioStream" path="res://assets/audio/whistle.ogg" id="5_whistle"]
+[ext_resource type="Script" path="res://scripts/whistle.gd" id="6_whistle"]
+[ext_resource type="Script" path="res://scripts/water.gd" id="7_water"]
+[ext_resource type="Script" path="res://scripts/respawn.gd" id="8_respawn"]
+[ext_resource type="PackedScene" path="res://assets/items/parasol.glb" id="9_parasol"]
+
+[sub_resource type="AudioStreamRandomizer" id="steps"]
+random_pitch = 1.15
+random_volume_offset_db = 2.0
+streams_count = 2
+stream_0/stream = ExtResource("3_step1")
+stream_1/stream = ExtResource("4_step2")
+
+[sub_resource type="Curve" id="dust_grow"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 1.6), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="dust_grow_tex"]
+curve = SubResource("dust_grow")
+
+[sub_resource type="Gradient" id="dust_fade"]
+colors = PackedColorArray(0.93, 0.74, 0.52, 0.55, 0.93, 0.74, 0.52, 0)
+
+[sub_resource type="GradientTexture1D" id="dust_fade_tex"]
+gradient = SubResource("dust_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="dust_pm"]
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0, 1, 0)
+spread = 70.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.0
+gravity = Vector3(0, -0.6, 0)
+damping_min = 0.8
+damping_max = 1.2
+scale_curve = SubResource("dust_grow_tex")
+color_ramp = SubResource("dust_fade_tex")
+
+[sub_resource type="Gradient" id="soft_g"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="soft_tex"]
+gradient = SubResource("soft_g")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="dust_mat"]
+albedo_texture = SubResource("soft_tex")
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+
+[sub_resource type="QuadMesh" id="dust_mesh"]
+material = SubResource("dust_mat")
+size = Vector2(0.35, 0.35)
+
+[sub_resource type="SceneReplicationConfig" id="rep"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Head:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:walking")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:parasol_open")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:state")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+
+[node name="Player" type="Node3D"]
+script = ExtResource("1_player")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+fov = 72.0
+near = 0.05
+far = 2000.0
+
+[node name="ParasolHeld" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.95, -0.1)
+visible = false
+
+[node name="Parasol" parent="ParasolHeld" instance=ExtResource("9_parasol")]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 0, 0, 0)
+
+[node name="NameLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+pixel_size = 0.004
+billboard = 1
+text = "おじさん"
+font_size = 40
+outline_size = 10
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("steps")
+volume_db = -4.0
+unit_size = 4.0
+max_distance = 40.0
+
+[node name="Whistle" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+stream = ExtResource("5_whistle")
+attenuation_model = 1
+volume_db = 2.0
+unit_size = 25.0
+max_distance = 150.0
+script = ExtResource("6_whistle")
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+emitting = false
+amount = 24
+lifetime = 1.2
+local_coords = false
+process_material = SubResource("dust_pm")
+draw_pass_1 = SubResource("dust_mesh")
+
+[node name="LocalSfx" type="AudioStreamPlayer" parent="."]
+
+[node name="Water" type="Node" parent="."]
+script = ExtResource("7_water")
+
+[node name="Respawn" type="Node" parent="."]
+script = ExtResource("8_respawn")
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("rep")

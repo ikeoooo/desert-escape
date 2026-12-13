@@ -1,0 +1,97 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/rain.gd" id="1_rain"]
+[ext_resource type="AudioStream" path="res://assets/audio/rain_loop.ogg" id="2_snd"]
+
+[sub_resource type="ParticleProcessMaterial" id="drop_pm"]
+emission_shape = 3
+emission_box_extents = Vector3(28, 1, 28)
+direction = Vector3(0.05, -1, 0)
+spread = 2.0
+initial_velocity_min = 22.0
+initial_velocity_max = 26.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="drop_mat"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.82, 0.9, 1, 0.7)
+billboard_mode = 2
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="drop_mesh"]
+material = SubResource("drop_mat")
+size = Vector2(0.04, 0.9)
+
+[sub_resource type="Curve" id="splash_curve"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="splash_curve_tex"]
+curve = SubResource("splash_curve")
+
+[sub_resource type="Gradient" id="splash_fade"]
+colors = PackedColorArray(0.85, 0.9, 1, 0.8, 0.85, 0.9, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="splash_fade_tex"]
+gradient = SubResource("splash_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="splash_pm"]
+emission_shape = 3
+emission_box_extents = Vector3(22, 0.1, 22)
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 0.8
+initial_velocity_max = 1.8
+gravity = Vector3(0, -6, 0)
+scale_curve = SubResource("splash_curve_tex")
+color_ramp = SubResource("splash_fade_tex")
+
+[sub_resource type="Gradient" id="soft_g"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="soft_tex"]
+gradient = SubResource("soft_g")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="splash_mat"]
+albedo_texture = SubResource("soft_tex")
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+
+[sub_resource type="QuadMesh" id="splash_mesh"]
+material = SubResource("splash_mat")
+size = Vector2(0.12, 0.12)
+
+[node name="Rain" type="Node3D"]
+script = ExtResource("1_rain")
+
+[node name="Drops" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 0)
+emitting = false
+amount = 4000
+lifetime = 0.9
+visibility_aabb = AABB(-35, -30, -35, 70, 40, 70)
+process_material = SubResource("drop_pm")
+draw_pass_1 = SubResource("drop_mesh")
+
+[node name="Splashes" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+emitting = false
+amount = 700
+lifetime = 0.35
+visibility_aabb = AABB(-25, -5, -25, 50, 10, 50)
+process_material = SubResource("splash_pm")
+draw_pass_1 = SubResource("splash_mesh")
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_snd")
+volume_db = -6.0

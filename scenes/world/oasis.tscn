@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/oasis.gd" id="1_oasis"]
+[ext_resource type="PackedScene" path="res://assets/items/palm_tree.glb" id="2_palm"]
+
+[sub_resource type="StandardMaterial3D" id="water_mat"]
+transparency = 1
+albedo_color = Color(0.16, 0.55, 0.66, 0.85)
+metallic_specular = 0.9
+roughness = 0.08
+
+[sub_resource type="CylinderMesh" id="water_mesh"]
+material = SubResource("water_mat")
+top_radius = 6.5
+bottom_radius = 6.5
+height = 0.3
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="grass_mat"]
+albedo_color = Color(0.46, 0.55, 0.25, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="grass_mesh"]
+material = SubResource("grass_mat")
+top_radius = 9.5
+bottom_radius = 10.5
+height = 0.4
+radial_segments = 18
+
+[node name="Oasis" type="Node3D"]
+script = ExtResource("1_oasis")
+prompt = "水を飲む"
+hold_key = "oasis.hold_sec"
+reach = 6.5
+
+[node name="Grass" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("grass_mesh")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("water_mesh")
+
+[node name="Palm1" parent="." instance=ExtResource("2_palm")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 7.5, -0.2, 2)
+
+[node name="Palm2" parent="." instance=ExtResource("2_palm")]
+transform = Transform3D(-1.8, 0, 2.6, 0, 3.4, 0, -2.6, 0, -1.8, -6.5, -0.2, 4.5)
+
+[node name="Palm3" parent="." instance=ExtResource("2_palm")]
+transform = Transform3D(0.8, 0, -2.4, 0, 2.6, 0, 2.4, 0, 0.8, -1.5, -0.2, -8)
